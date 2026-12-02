@@ -62,19 +62,6 @@ export default function SiteHeader() {
             <Gift size={16} />
             <span>Oferta</span>
           </button>
-          {!isGithubPagesStatic && !loading && (
-            user ? (
-              <button className="auth-button" type="button" onClick={() => void logout()} aria-label="Sair da conta">
-                <LogOut size={15} />
-                <span>Sair</span>
-              </button>
-            ) : (
-              <button className="auth-button" type="button" onClick={startLogin} aria-label="Entrar para sincronizar suas preferências">
-                <LogIn size={15} />
-                <span>Entrar</span>
-              </button>
-            )
-          )}
           <Link href="/busca" className="icon-button search-shortcut" aria-label="Pesquisar na Bíblia"><Search size={19} /></Link>
           <button className="icon-button theme-toggle" type="button" onClick={() => toggleTheme?.()} aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
@@ -108,6 +95,19 @@ export default function SiteHeader() {
               </div>
             )}
           </div>
+          {!isGithubPagesStatic && !loading && (
+            user ? (
+              <button className="auth-button" type="button" onClick={() => void logout()} aria-label="Sair da conta">
+                <LogOut size={15} />
+                <span>Sair</span>
+              </button>
+            ) : (
+              <button className="auth-button" type="button" onClick={startLogin} aria-label="Fazer login para sincronizar suas preferências">
+                <LogIn size={15} />
+                <span>Login</span>
+              </button>
+            )
+          )}
           <button className="icon-button mobile-menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
