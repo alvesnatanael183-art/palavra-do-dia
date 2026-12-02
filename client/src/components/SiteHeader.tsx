@@ -25,6 +25,14 @@ export default function SiteHeader() {
     startLogin();
   }
 
+  async function handleLogout() {
+    try {
+      await logout();
+    } finally {
+      setTheme("purple-light");
+    }
+  }
+
   useEffect(() => {
     if (isGithubPagesStatic || loading || user) return;
     if (new URLSearchParams(window.location.search).get("login") !== "1") return;
@@ -115,7 +123,7 @@ export default function SiteHeader() {
               <span>Login</span>
             </button>
           ) : (
-            <button className="auth-button" type="button" onClick={() => void logout()} aria-label="Sair da conta">
+            <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
               <LogOut size={15} />
               <span>Sair</span>
             </button>

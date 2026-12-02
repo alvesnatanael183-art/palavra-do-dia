@@ -15,6 +15,14 @@ export function useAuth(options?: UseAuthOptions) {
   // desync it from an in-flight login's `state`.
   const { redirectOnUnauthenticated = false, redirectPath } = options ?? {};
   const utils = trpc.useUtils();
+  const cachedUser = useMemo(() => {
+    try {
+      const stored = localStorage.getItem("manus-runtime-user-info");
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
+    }
+  }, []);
 
   const meQuery = trpc.auth.me.useQuery(undefined, {
     retry: false,
@@ -45,6 +53,7 @@ export function useAuth(options?: UseAuthOptions) {
       try {
         sessionStorage.removeItem("manus-cookie");
       } catch {}
+      localStorage.setItem("manus-runtime-user-info", "null");
       utils.auth.me.setData(undefined, null);
       await utils.auth.me.invalidate();
     }
@@ -56,7 +65,7 @@ export function useAuth(options?: UseAuthOptions) {
       JSON.stringify(meQuery.data)
     );
     return {
-      user: meQuery.data ?? null,
+      user: meQuery.data ?? (meQuery.isLoading ? cachedUser : null),
       loading: meQuery.isLoading || logoutMutation.isPending,
       error: meQuery.error ?? logoutMutation.error ?? null,
       isAuthenticated: Boolean(meQuery.data),
@@ -67,6 +76,7 @@ export function useAuth(options?: UseAuthOptions) {
     meQuery.isLoading,
     logoutMutation.error,
     logoutMutation.isPending,
+    cachedUser,
   ]);
 
   useEffect(() => {
