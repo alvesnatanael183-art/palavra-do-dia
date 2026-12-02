@@ -12,7 +12,7 @@ export default function SiteHeader() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const { theme, setTheme, toggleTheme } = useTheme();
-  const { user, loading, logout } = useAuth();
+  const { user, logout } = useAuth();
   const dark = theme.endsWith("-dark");
   const closeMenu = () => setMenuOpen(false);
   const closeOffer = () => setOfferOpen(false);
@@ -95,18 +95,16 @@ export default function SiteHeader() {
               </div>
             )}
           </div>
-          {!isGithubPagesStatic && !loading && (
-            user ? (
-              <button className="auth-button" type="button" onClick={() => void logout()} aria-label="Sair da conta">
-                <LogOut size={15} />
-                <span>Sair</span>
-              </button>
-            ) : (
-              <button className="auth-button" type="button" onClick={startLogin} aria-label="Fazer login para sincronizar suas preferências">
-                <LogIn size={15} />
-                <span>Login</span>
-              </button>
-            )
+          {!user ? (
+            <button className="auth-button" type="button" onClick={startLogin} aria-label="Fazer login para sincronizar suas preferências">
+              <LogIn size={15} />
+              <span>Login</span>
+            </button>
+          ) : (
+            <button className="auth-button" type="button" onClick={() => void logout()} aria-label="Sair da conta">
+              <LogOut size={15} />
+              <span>Sair</span>
+            </button>
           )}
           <button className="icon-button mobile-menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
