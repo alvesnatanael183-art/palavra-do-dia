@@ -3115,6 +3115,25 @@ button {
   background: var(--sky);
   transform: translateY(-1px);
 }
+.auth-button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue-deep);
+  background: var(--paper);
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.auth-button:hover {
+  border-color: var(--blue);
+  background: var(--blue-pale);
+}
 .offer-dialog-backdrop {
   position: fixed;
   inset: 0;

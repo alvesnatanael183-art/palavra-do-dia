@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Gift, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
+import { BookOpen, Gift, LogIn, LogOut, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
 import { themeOptions, useTheme } from "@/contexts/ThemeContext";
 import { isGithubPagesStatic } from "@/lib/deployment";
 
@@ -10,6 +12,7 @@ export default function SiteHeader() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const { theme, setTheme, toggleTheme } = useTheme();
+  const { user, loading, logout } = useAuth();
   const dark = theme.endsWith("-dark");
   const closeMenu = () => setMenuOpen(false);
   const closeOffer = () => setOfferOpen(false);
@@ -59,6 +62,19 @@ export default function SiteHeader() {
             <Gift size={16} />
             <span>Oferta</span>
           </button>
+          {!isGithubPagesStatic && !loading && (
+            user ? (
+              <button className="auth-button" type="button" onClick={() => void logout()} aria-label="Sair da conta">
+                <LogOut size={15} />
+                <span>Sair</span>
+              </button>
+            ) : (
+              <button className="auth-button" type="button" onClick={startLogin} aria-label="Entrar para sincronizar suas preferências">
+                <LogIn size={15} />
+                <span>Entrar</span>
+              </button>
+            )
+          )}
           <Link href="/busca" className="icon-button search-shortcut" aria-label="Pesquisar na Bíblia"><Search size={19} /></Link>
           <button className="icon-button theme-toggle" type="button" onClick={() => toggleTheme?.()} aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
