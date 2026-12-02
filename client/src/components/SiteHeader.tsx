@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Gift, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { useTheme } from "@/contexts/ThemeContext";
+import { BookOpen, Gift, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
+import { themeOptions, useTheme } from "@/contexts/ThemeContext";
 import { isGithubPagesStatic } from "@/lib/deployment";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [offerOpen, setOfferOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [location, setLocation] = useLocation();
-  const { theme, toggleTheme } = useTheme();
-  const dark = theme === "dark";
+  const { theme, setTheme, toggleTheme } = useTheme();
+  const dark = theme.endsWith("-dark");
   const closeMenu = () => setMenuOpen(false);
   const closeOffer = () => setOfferOpen(false);
 
@@ -62,6 +63,35 @@ export default function SiteHeader() {
           <button className="icon-button theme-toggle" type="button" onClick={() => toggleTheme?.()} aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <div className="palette-picker">
+            <button
+              className="icon-button palette-toggle"
+              type="button"
+              onClick={() => setPaletteOpen(open => !open)}
+              aria-label="Escolher cor do site"
+              aria-expanded={paletteOpen}
+            >
+              <Palette size={18} />
+            </button>
+            {paletteOpen && (
+              <div className="palette-menu" role="menu" aria-label="Cores do site">
+                <span className="palette-menu-title">Cor do site</span>
+                {themeOptions.map(option => (
+                  <button
+                    key={option.value}
+                    className={`palette-option ${theme === option.value ? "is-active" : ""}`}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={theme === option.value}
+                    onClick={() => { setTheme(option.value); setPaletteOpen(false); }}
+                  >
+                    <span className="palette-swatch" style={{ backgroundColor: option.tone }} />
+                    <span>{option.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <button className="icon-button mobile-menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>

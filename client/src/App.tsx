@@ -27,7 +27,7 @@ function PageRoutes() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light" switchable>
+      <ThemeProvider defaultTheme="purple-light" switchable>
         <TooltipProvider>
           <Toaster />
           <WouterRouter
