@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { isGithubPagesStatic } from "@/lib/deployment";
 
 export type Theme =
   | "purple-light"
@@ -16,6 +18,10 @@ export const themeOptions: Array<{ value: Theme; label: string; tone: string }> 
   { value: "platinum-light", label: "Cinza-platinado claro", tone: "#eef1f4" },
   { value: "platinum-dark", label: "Cinza-platinado escuro", tone: "#3c444d" },
 ];
+
+function isTheme(value: unknown): value is Theme {
+  return typeof value === "string" && themeOptions.some(option => option.value === value);
+}
 
 interface ThemeContextType {
   theme: Theme;
@@ -37,6 +43,15 @@ export function ThemeProvider({
   defaultTheme = "purple-light",
   switchable = false,
 }: ThemeProviderProps) {
+  const meQuery = trpc.auth.me.useQuery(undefined, {
+    enabled: switchable && !isGithubPagesStatic,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const updateThemeMutation = trpc.auth.updateTheme.useMutation();
+  const hydratedUserRef = useRef<string | null>(null);
+  const skipNextPersistRef = useRef(false);
+  const lastPersistedRef = useRef<string | null>(null);
   const [theme, setTheme] = useState<Theme>(() => {
     if (switchable) {
       const stored = localStorage.getItem("theme");
@@ -60,6 +75,39 @@ export function ThemeProvider({
       localStorage.setItem("theme", theme);
     }
   }, [theme, switchable]);
+
+  useEffect(() => {
+    const user = meQuery.data;
+    if (!user) {
+      hydratedUserRef.current = null;
+      lastPersistedRef.current = null;
+      return;
+    }
+    if (hydratedUserRef.current === user.openId) return;
+
+    hydratedUserRef.current = user.openId;
+    if (isTheme(user.themePreference)) {
+      skipNextPersistRef.current = true;
+      setTheme(user.themePreference);
+    } else {
+      lastPersistedRef.current = `${user.openId}:${theme}`;
+      updateThemeMutation.mutate({ theme });
+    }
+  }, [meQuery.data, theme, updateThemeMutation]);
+
+  useEffect(() => {
+    const user = meQuery.data;
+    if (!user || hydratedUserRef.current !== user.openId) return;
+    if (skipNextPersistRef.current) {
+      skipNextPersistRef.current = false;
+      return;
+    }
+
+    const key = `${user.openId}:${theme}`;
+    if (lastPersistedRef.current === key) return;
+    lastPersistedRef.current = key;
+    updateThemeMutation.mutate({ theme });
+  }, [theme, meQuery.data, updateThemeMutation]);
 
   const toggleTheme = switchable
     ? () => {
