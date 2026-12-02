@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { BookOpen, Gift, LogIn, LogOut, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { themeOptions, useTheme } from "@/contexts/ThemeContext";
-import { isGithubPagesStatic } from "@/lib/deployment";
+import { authenticatedAppUrl, isGithubPagesStatic } from "@/lib/deployment";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,10 +12,24 @@ export default function SiteHeader() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const { theme, setTheme, toggleTheme } = useTheme();
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
   const dark = theme.endsWith("-dark");
   const closeMenu = () => setMenuOpen(false);
   const closeOffer = () => setOfferOpen(false);
+
+  function handleLogin() {
+    if (isGithubPagesStatic) {
+      window.location.href = `${authenticatedAppUrl}/?login=1`;
+      return;
+    }
+    startLogin();
+  }
+
+  useEffect(() => {
+    if (isGithubPagesStatic || loading || user) return;
+    if (new URLSearchParams(window.location.search).get("login") !== "1") return;
+    startLogin();
+  }, [loading, user]);
 
   function navigateToHomeSection(section: string) {
     closeMenu();
@@ -96,7 +110,7 @@ export default function SiteHeader() {
             )}
           </div>
           {!user ? (
-            <button className="auth-button" type="button" onClick={startLogin} aria-label="Fazer login para sincronizar suas preferências">
+            <button className="auth-button" type="button" onClick={handleLogin} aria-label="Fazer login para sincronizar suas preferências">
               <LogIn size={15} />
               <span>Login</span>
             </button>

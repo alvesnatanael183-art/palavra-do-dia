@@ -2,6 +2,7 @@ export const isGithubPagesStatic =
   import.meta.env.VITE_GITHUB_PAGES_STATIC === "true";
 
 export const officialMessagesUrl = "https://table.branham.org/#/pt/main";
+export const authenticatedAppUrl = "https://palavradia-vw5zjnfk.manus.space";
 
 const manusSpeechEndpoint =
   "https://palavradia-vw5zjnfk.manus.space/api/tts/speech";
