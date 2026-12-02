@@ -83,7 +83,31 @@ export async function getUserByOpenId(openId: string) {
     return undefined;
   }
 
-  const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
+  let result;
+  try {
+    result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/themePreference|unknown column|ER_BAD_FIELD_ERROR/i.test(message)) {
+      throw error;
+    }
+
+    // Keep authentication working while an already deployed database receives
+    // the additive theme migration. The local preference remains available
+    // until the profile column is present.
+    const legacyResult = await db.select({
+      id: users.id,
+      openId: users.openId,
+      name: users.name,
+      email: users.email,
+      loginMethod: users.loginMethod,
+      role: users.role,
+      createdAt: users.createdAt,
+      updatedAt: users.updatedAt,
+      lastSignedIn: users.lastSignedIn,
+    }).from(users).where(eq(users.openId, openId)).limit(1);
+    result = legacyResult.map(user => ({ ...user, themePreference: null }));
+  }
 
   return result.length > 0 ? result[0] : undefined;
 }
@@ -94,7 +118,13 @@ export async function updateUserTheme(openId: string, themePreference: string): 
     throw new Error("Database is not available");
   }
 
-  await db.update(users).set({ themePreference }).where(eq(users.openId, openId));
+  try {
+    await db.update(users).set({ themePreference }).where(eq(users.openId, openId));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/themePreference|unknown column|ER_BAD_FIELD_ERROR/i.test(message)) throw error;
+    console.warn("[Database] Theme preference migration is pending; local storage remains active");
+  }
 }
 
 // TODO: add feature queries here as your schema grows.
