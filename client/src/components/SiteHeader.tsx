@@ -14,6 +14,7 @@ export default function SiteHeader() {
   const { theme, setTheme, toggleTheme } = useTheme();
   const { user, loading, logout } = useAuth();
   const dark = theme.endsWith("-dark");
+  const displayUserName = user?.name?.trim() || "Usuário";
   const closeMenu = () => setMenuOpen(false);
   const closeOffer = () => setOfferOpen(false);
 
@@ -124,8 +125,8 @@ export default function SiteHeader() {
             </button>
           ) : (
             <>
-              <span className="auth-user-label" title={user.email || user.name || "Usuário conectado"}>
-                {user.name || user.email || "Usuário"}
+              <span className="auth-user-label" title="Usuário conectado">
+                {displayUserName}
               </span>
               <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
                 <LogOut size={15} />
