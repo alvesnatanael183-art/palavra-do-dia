@@ -3134,6 +3134,20 @@ button {
   border-color: var(--blue);
   background: var(--blue-pale);
 }
+.auth-user-label {
+  max-width: 150px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .auth-user-label {
+    display: none;
+  }
+}
 .offer-dialog-backdrop {
   position: fixed;
   inset: 0;

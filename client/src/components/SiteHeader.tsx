@@ -123,10 +123,15 @@ export default function SiteHeader() {
               <span>Login</span>
             </button>
           ) : (
-            <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
-              <LogOut size={15} />
-              <span>Sair</span>
-            </button>
+            <>
+              <span className="auth-user-label" title={user.email || user.name || "Usuário conectado"}>
+                {user.name || user.email || "Usuário"}
+              </span>
+              <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
+                <LogOut size={15} />
+                <span>Sair</span>
+              </button>
+            </>
           )}
           <button className="icon-button mobile-menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
