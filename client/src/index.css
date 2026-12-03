@@ -188,6 +188,13 @@ button {
 .mobile-menu-toggle {
   display: none;
 }
+.auth-session {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
 
 .hero-section {
   min-height: 450px;

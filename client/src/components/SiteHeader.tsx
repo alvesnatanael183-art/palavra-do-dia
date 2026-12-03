@@ -118,25 +118,25 @@ export default function SiteHeader() {
               </div>
             )}
           </div>
-          {!user ? (
-            <button className="auth-button" type="button" onClick={handleLogin} aria-label="Fazer login para sincronizar suas preferências">
-              <LogIn size={15} />
-              <span>Login</span>
-            </button>
-          ) : (
-            <>
-              <span className="auth-user-label" title="Usuário conectado">
-                {displayUserName}
-              </span>
-              <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
-                <LogOut size={15} />
-                <span>Sair</span>
-              </button>
-            </>
-          )}
           <button className="icon-button mobile-menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
+          <div className="auth-session">
+            {!user ? (
+              <button className="auth-button" type="button" onClick={handleLogin} aria-label="Fazer login para sincronizar suas preferências">
+                <LogIn size={15} />
+                <span>Login</span>
+              </button>
+            ) : (
+              <>
+                <span className="auth-user-label" title="Usuário conectado">{displayUserName}</span>
+                <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
+                  <LogOut size={15} />
+                  <span>Sair</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
       {offerOpen && (
