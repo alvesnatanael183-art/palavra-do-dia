@@ -1,9 +1,24 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
+let _themeColumnChecked = false;
+
+async function ensureThemePreferenceColumn(db: ReturnType<typeof drizzle>) {
+  if (_themeColumnChecked) return;
+  try {
+    await db.execute(sql`ALTER TABLE users ADD COLUMN themePreference varchar(32) NULL`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/duplicate|already exists|ER_DUP_FIELDNAME/i.test(message)) {
+      console.warn("[Database] Theme preference migration will be handled by the fallback:", message);
+    }
+  } finally {
+    _themeColumnChecked = true;
+  }
+}
 
 // Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
@@ -15,6 +30,7 @@ export async function getDb() {
       _db = null;
     }
   }
+  if (_db) await ensureThemePreferenceColumn(_db);
   return _db;
 }
 
