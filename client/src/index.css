@@ -195,6 +195,100 @@ button {
   gap: 8px;
   margin-left: auto;
 }
+.account-menu {
+  position: relative;
+}
+.account-trigger {
+  min-height: 34px;
+  max-width: 184px;
+  padding: 0 8px 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.account-trigger:hover,
+.account-trigger[aria-expanded="true"] {
+  color: var(--blue-deep);
+  background: var(--blue-pale);
+  border-color: var(--border);
+}
+.account-popover {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 238px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.account-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 9px;
+}
+.account-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--blue-deep);
+  background: var(--blue-pale);
+  font-size: 13px;
+  font-weight: 800;
+}
+.account-summary strong,
+.account-summary span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-summary strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+.account-summary span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.account-divider {
+  height: 1px;
+  margin: 2px 0 7px;
+  background: var(--border);
+}
+.account-logout {
+  width: 100%;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d34c60;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+.account-logout:hover,
+.account-logout:focus-visible {
+  background: color-mix(in srgb, #d34c60 12%, var(--paper));
+}
 
 .hero-section {
   min-height: 450px;
@@ -3153,6 +3247,9 @@ button {
 @media (max-width: 640px) {
   .auth-user-label {
     display: none;
+  }
+  .account-popover {
+    right: -44px;
   }
 }
 .offer-dialog-backdrop {

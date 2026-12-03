@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { BookOpen, Gift, LogIn, LogOut, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
+import { BookOpen, ChevronDown, Gift, LogIn, LogOut, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { themeOptions, useTheme } from "@/contexts/ThemeContext";
@@ -10,6 +10,8 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [offerOpen, setOfferOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
   const [location, setLocation] = useLocation();
   const { theme, setTheme, toggleTheme } = useTheme();
   const { user, loading, logout } = useAuth();
@@ -27,6 +29,7 @@ export default function SiteHeader() {
   }
 
   async function handleLogout() {
+    setAccountOpen(false);
     try {
       await logout();
     } finally {
@@ -39,6 +42,26 @@ export default function SiteHeader() {
     if (new URLSearchParams(window.location.search).get("login") !== "1") return;
     startLogin();
   }, [loading, user]);
+
+  useEffect(() => {
+    if (!accountOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!accountMenuRef.current?.contains(event.target as Node)) {
+        setAccountOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setAccountOpen(false);
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountOpen]);
 
   function navigateToHomeSection(section: string) {
     closeMenu();
@@ -129,7 +152,35 @@ export default function SiteHeader() {
               </button>
             ) : (
               <>
-                <span className="auth-user-label" title="Usuário conectado">{displayUserName}</span>
+                <div className="account-menu" ref={accountMenuRef}>
+                  <button
+                    className="account-trigger"
+                    type="button"
+                    onClick={() => setAccountOpen(open => !open)}
+                    aria-label={`Abrir menu da conta de ${displayUserName}`}
+                    aria-expanded={accountOpen}
+                    aria-haspopup="menu"
+                  >
+                    <span className="auth-user-label" title="Usuário conectado">{displayUserName}</span>
+                    <ChevronDown size={15} aria-hidden="true" />
+                  </button>
+                  {accountOpen && (
+                    <div className="account-popover" role="menu" aria-label="Menu da conta">
+                      <div className="account-summary">
+                        <span className="account-avatar" aria-hidden="true">{displayUserName.charAt(0).toUpperCase()}</span>
+                        <div>
+                          <strong>{displayUserName}</strong>
+                          <span>Conta conectada</span>
+                        </div>
+                      </div>
+                      <div className="account-divider" />
+                      <button className="account-logout" type="button" role="menuitem" onClick={() => void handleLogout()}>
+                        <LogOut size={16} />
+                        <span>Sair</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
                 <button className="auth-button" type="button" onClick={() => void handleLogout()} aria-label="Sair da conta">
                   <LogOut size={15} />
                   <span>Sair</span>
