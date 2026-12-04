@@ -14,6 +14,7 @@ import { githubPagesHrefs, isGithubPagesStatic } from "./lib/deployment";
 function PageRoutes() {
   return (
     <Switch>
+      {/* Conteúdo público: autenticação não pode envolver estas rotas. */}
       <Route path="/" component={Home} />
       <Route path="/busca" component={SearchPage} />
       <Route path="/mensagens" component={Messages} />
