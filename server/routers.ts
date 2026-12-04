@@ -2,7 +2,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { updateUserTheme } from "./db";
+import { getPersonalNote, listUserHistory, recordUserHistory, savePersonalNote, updateUserTheme } from "./db";
 import { z } from "zod";
 
 const themePreferenceSchema = z.enum([
@@ -32,6 +32,28 @@ export const appRouter = router({
         await updateUserTheme(ctx.user.openId, input.theme);
         return { success: true, theme: input.theme } as const;
       }),
+  }),
+
+  personalNotes: router({
+    get: protectedProcedure
+      .input(z.object({ storageId: z.string().min(1).max(255) }))
+      .query(({ ctx, input }) => getPersonalNote(ctx.user.openId, input.storageId)),
+    save: protectedProcedure
+      .input(z.object({ storageId: z.string().min(1).max(255), note: z.string().max(10000) }))
+      .mutation(({ ctx, input }) => savePersonalNote(ctx.user.openId, input.storageId, input.note)),
+  }),
+
+  history: router({
+    record: protectedProcedure
+      .input(z.object({
+        kind: z.enum(["reading", "search"]),
+        contentId: z.string().min(1).max(255),
+        query: z.string().max(255).optional(),
+      }))
+      .mutation(({ ctx, input }) => recordUserHistory(ctx.user.openId, input.kind, input.contentId, input.query)),
+    list: protectedProcedure
+      .input(z.object({ kind: z.enum(["reading", "search"]).optional() }).optional())
+      .query(({ ctx, input }) => listUserHistory(ctx.user.openId, input?.kind)),
   }),
 
   // TODO: add feature routers here, e.g.

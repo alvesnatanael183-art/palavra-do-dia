@@ -350,6 +350,11 @@ button {
   width: min(830px, 100%);
   text-align: center;
 }
+.hero-title-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
 .eyebrow,
 .section-kicker {
   display: inline-flex;
@@ -372,6 +377,8 @@ button {
   box-shadow: 0 0 0 4px rgba(99, 183, 220, 0.2);
 }
 .hero-copy h1 {
+  position: relative;
+  z-index: 1;
   margin: 0;
   color: #403750;
   font-family: Georgia, "Times New Roman", serif;
@@ -379,6 +386,18 @@ button {
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.055em;
+}
+.hero-dove {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: -175px;
+  width: 190px;
+  height: 150px;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translateY(-48%);
+  filter: drop-shadow(0 10px 18px rgba(80, 65, 118, 0.12));
 }
 .dark .hero-copy h1 {
   color: #eee9fb;
@@ -1663,6 +1682,15 @@ button {
   .hero-copy h1 {
     font-size: clamp(39px, 12vw, 52px);
   }
+  .hero-title-wrap {
+    padding-right: 18px;
+  }
+  .hero-dove {
+    left: -54px;
+    width: 92px;
+    height: 64px;
+    transform: translateY(-58%);
+  }
   .hero-subtitle {
     max-width: 320px;
     margin: 15px auto 23px;
@@ -2831,6 +2859,80 @@ button {
   min-width: 0;
   white-space: pre-wrap;
 }
+.personal-note {
+  flex: none;
+  margin: 0 27px 12px;
+  padding: 13px 15px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--blue-pale) 48%, var(--paper));
+}
+.personal-note-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.personal-note-heading > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--blue);
+}
+.personal-note h3 {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+.personal-note-description {
+  margin: 7px 0 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.personal-note textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 10px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.personal-note textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.personal-note-save,
+.personal-note-login {
+  min-height: 31px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue-deep);
+  background: var(--paper);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.personal-note-save:hover,
+.personal-note-login:hover {
+  border-color: var(--blue);
+  background: var(--blue-pale);
+}
+.personal-note-login {
+  width: 100%;
+  justify-content: center;
+}
 .full-message-source {
   flex: none;
   display: flex;
@@ -2888,6 +2990,10 @@ button {
   }
   .full-message-scroll {
     padding: 15px 16px 20px;
+  }
+  .personal-note {
+    margin: 0 17px 10px;
+    padding: 12px;
   }
   .full-message-paragraph {
     gap: 8px;
@@ -3546,6 +3652,39 @@ button {
   font-size: 10px;
   line-height: 1.5;
   text-align: center;
+}
+.daily-planner-login-note {
+  margin-top: 4px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--page);
+}
+.daily-planner-login-note strong {
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+.daily-planner-login-note p {
+  margin: 7px 0 13px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.daily-planner-login-note button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--blue-deep);
+  border-radius: 9px;
+  color: white;
+  background: var(--blue-deep);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.daily-planner-login-note button:hover {
+  background: var(--blue);
 }
 @media (max-width: 600px) {
   .daily-section-actions {

@@ -2,10 +2,14 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, BookOpen, LoaderCircle, Search as SearchIcon, Sparkles } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { highlightText } from "@/components/SearchHighlight";
 import { bookHref, findReference, getBooks, getSearchIndex, normalizeText, type BibleBook, type VerseRecord } from "@/lib/bible";
 
 export default function SearchPage() {
+  const { user } = useAuth();
+  const historyMutation = trpc.history.record.useMutation();
   const [, setLocation] = useLocation();
   const [books, setBooks] = useState<BibleBook[]>([]);
   const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get("q") ?? "");
@@ -61,6 +65,9 @@ export default function SearchPage() {
 
   function searchFor(value: string) {
     const clean = value.trim();
+    if (user && clean) {
+      historyMutation.mutate({ kind: "search", contentId: `search:${clean.toLowerCase()}`, query: clean });
+    }
     setQuery(clean);
     setActiveQuery(clean);
     setLocation(clean ? `/busca?q=${encodeURIComponent(clean)}` : "/busca");

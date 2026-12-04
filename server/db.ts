@@ -1,6 +1,6 @@
-import { eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, personalNotes, userHistory, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -143,4 +143,50 @@ export async function updateUserTheme(openId: string, themePreference: string): 
   }
 }
 
-// TODO: add feature queries here as your schema grows.
+async function getUserId(openId: string) {
+  const user = await getUserByOpenId(openId);
+  if (!user) throw new Error("Authenticated user was not found");
+  return user.id;
+}
+
+export async function getPersonalNote(openId: string, storageId: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const userId = await getUserId(openId);
+  const rows = await db.select().from(personalNotes)
+    .where(and(eq(personalNotes.userId, userId), eq(personalNotes.storageId, storageId)))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
+export async function savePersonalNote(openId: string, storageId: string, note: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const userId = await getUserId(openId);
+  await db.insert(personalNotes).values({ userId, storageId, note }).onDuplicateKeyUpdate({
+    set: { note },
+  });
+  return getPersonalNote(openId, storageId);
+}
+
+export async function recordUserHistory(
+  openId: string,
+  kind: "reading" | "search",
+  contentId: string,
+  query?: string,
+) {
+  const db = await getDb();
+  if (!db) return;
+  const userId = await getUserId(openId);
+  await db.insert(userHistory).values({ userId, kind, contentId, query: query ?? null });
+}
+
+export async function listUserHistory(openId: string, kind?: "reading" | "search") {
+  const db = await getDb();
+  if (!db) return [];
+  const userId = await getUserId(openId);
+  const filters = kind
+    ? and(eq(userHistory.userId, userId), eq(userHistory.kind, kind))
+    : eq(userHistory.userId, userId);
+  return db.select().from(userHistory).where(filters).orderBy(desc(userHistory.viewedAt)).limit(100);
+}

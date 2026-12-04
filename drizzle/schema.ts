@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, uniqueIndex } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -26,4 +26,26 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const personalNotes = mysqlTable("personal_notes", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  storageId: varchar("storageId", { length: 255 }).notNull(),
+  note: text("note").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({
+  userStorageUnique: uniqueIndex("personal_notes_user_storage_unique").on(table.userId, table.storageId),
+}));
+
+export type PersonalNote = typeof personalNotes.$inferSelect;
+
+export const userHistory = mysqlTable("user_history", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  kind: mysqlEnum("kind", ["reading", "search"]).notNull(),
+  contentId: varchar("contentId", { length: 255 }).notNull(),
+  query: varchar("query", { length: 255 }),
+  viewedAt: timestamp("viewedAt").defaultNow().notNull(),
+});
+
+export type UserHistory = typeof userHistory.$inferSelect;

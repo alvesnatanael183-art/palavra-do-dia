@@ -2,10 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Copy, LoaderCircle, Search } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import PersonalNote from "@/components/PersonalNote";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { highlightText } from "@/components/SearchHighlight";
 import { bookHref, getBooks, getChapter, textFromContent, type BibleBook, type BibleChapter } from "@/lib/bible";
 
 export default function Reader() {
+  const { user } = useAuth();
+  const { mutate: recordHistory } = trpc.history.record.useMutation();
   const params = useParams<{ book: string; chapter: string }>();
   const bookId = params.book?.toUpperCase() ?? "GEN";
   const chapterNumber = Number(params.chapter) || 1;
@@ -54,11 +59,14 @@ export default function Reader() {
       setBook(found);
       setChapter(result.chapter);
       localStorage.setItem("palavra-last-reading", JSON.stringify({ book: bookId, chapter: chapterNumber }));
+      if (user) {
+        recordHistory({ kind: "reading", contentId: `bible:${bookId}:${chapterNumber}` });
+      }
     }).catch((reason: unknown) => {
       if (active) setError(reason instanceof Error ? reason.message : "Não foi possível abrir este capítulo.");
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [bookId, chapterNumber]);
+  }, [bookId, chapterNumber, recordHistory, user]);
 
   useEffect(() => {
     if (!chapter || !highlightVerse) return;
@@ -127,6 +135,14 @@ export default function Reader() {
           })}</div>}
           <div className="reader-source">Tradução: <a href="https://ebible.org/Scriptures/details.php?id=porbrbsl" target="_blank" rel="noreferrer">Bíblia Portuguesa Mundial</a> · Texto em domínio público.</div>
         </article>
+
+        {!loading && !error && chapter && (
+          <PersonalNote
+            storageId={`bible:${bookId}:${chapterNumber}`}
+            title={`Anotar ${book?.name ?? "este capítulo"}`}
+            description="Guarde uma reflexão pessoal sobre este capítulo. A leitura continua pública para todos."
+          />
+        )}
 
         <div className="chapter-nav"><div>{previous ? <Link href={bookHref(previous.book, previous.chapter)} className="chapter-nav-button"><ArrowLeft size={17} /><span><small>CAPÍTULO ANTERIOR</small><b>{books.find((item) => item.id === previous.book)?.name} {previous.chapter}</b></span></Link> : <span className="chapter-nav-placeholder">Início da Bíblia</span>}</div><Link className="all-books-link" href="/"><BookOpen size={16} /> Todos os livros</Link><div className="next-nav-wrap">{next ? <Link href={bookHref(next.book, next.chapter)} className="chapter-nav-button next"><span><small>PRÓXIMO CAPÍTULO</small><b>{books.find((item) => item.id === next.book)?.name} {next.chapter}</b></span><ArrowRight size={17} /></Link> : <span className="chapter-nav-placeholder">Fim da Bíblia</span>}</div></div>
       </main>

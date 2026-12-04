@@ -15,6 +15,13 @@
       "when": 1796215320000,
       "tag": "0001_add_theme_preference",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796411220000,
+      "tag": "0002_add_personal_notes_and_history",
+      "breakpoints": true
     }
   ]
 }

@@ -204,7 +204,15 @@ export default function Home() {
               <span className="eyebrow-dot" />
               SEMENTE CRE
             </div>
-            <h1>A Fé É o Firme Fundamento</h1>
+            <div className="hero-title-wrap">
+              <h1>A Fé É o Firme Fundamento</h1>
+              <img
+                className="hero-dove"
+                src={`${import.meta.env.BASE_URL}dove-outline.png`}
+                alt=""
+                aria-hidden="true"
+              />
+            </div>
             <p className="hero-subtitle">
               Encontre uma passagem, explore as Escrituras e leia no seu ritmo.
             </p>

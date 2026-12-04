@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { ProphetFullMessage } from "@/lib/prophetMessages";
 import { highlightText } from "@/components/SearchHighlight";
+import PersonalNote from "@/components/PersonalNote";
 
 const officialUrl = "https://table.branham.org/#/pt/main";
 const MIN_FONT_SIZE = 14;
@@ -186,6 +187,13 @@ export default function FullMessageReader({
               </div>
             ))}
           </div>
+
+          <PersonalNote
+            storageId={`message:${message.productId}`}
+            title="Anotar esta mensagem"
+            description="Guarde uma reflexão pessoal sobre esta mensagem. O texto integral permanece disponível sem login."
+            placeholder="Escreva uma anotação pessoal sobre esta mensagem..."
+          />
 
           <footer className="full-message-source">
             <span>Transcrição integral · Fonte oficial</span>
