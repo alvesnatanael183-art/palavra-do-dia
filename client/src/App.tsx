@@ -6,6 +6,7 @@ import { useHashLocation } from "wouter/use-hash-location";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
 import Reader from "./pages/Reader";
 import SearchPage from "./pages/Search";
 import Messages from "./pages/Messages";
@@ -16,6 +17,7 @@ function PageRoutes() {
     <Switch>
       {/* Conteúdo público: autenticação não pode envolver estas rotas. */}
       <Route path="/" component={Home} />
+      <Route path="/entrar" component={Login} />
       <Route path="/busca" component={SearchPage} />
       <Route path="/mensagens" component={Messages} />
       <Route path="/leitura/:book/:chapter" component={Reader} />

@@ -19,7 +19,11 @@ import {
   textFromContent,
   type BibleBook,
 } from "@/lib/bible";
-import { isGithubPagesStatic, officialMessagesUrl } from "@/lib/deployment";
+import {
+  eagleImageUrl,
+  isGithubPagesStatic,
+  officialMessagesUrl,
+} from "@/lib/deployment";
 import {
   getDailyProphetMessage,
   getDailyScheduleEntry,
@@ -207,8 +211,8 @@ export default function Home() {
             <div className="hero-title-wrap">
               <h1>A Fé É o Firme Fundamento</h1>
               <img
-                className="hero-dove"
-                src={`${import.meta.env.BASE_URL}dove-outline.png`}
+                className="hero-eagle"
+                src={eagleImageUrl}
                 alt=""
                 aria-hidden="true"
               />
@@ -345,60 +349,59 @@ export default function Home() {
             <div className="prophet-home-search-copy">
               <span className="section-kicker">MENSAGENS DO PROFETA</span>
               <p>
-                Pesquise por capítulo, tema, palavra ou trecho nas mensagens de William Marrion Branham.
+                Pesquise por capítulo, tema, palavra ou trecho nas mensagens de
+                William Marrion Branham.
               </p>
             </div>
             <div className="prophet-home-search-control">
-                <form
-                  className="message-search-form prophet-home-search-form"
-                  role="search"
-                  aria-label="Pesquisar nas mensagens do profeta"
-                  onSubmit={submitProphetSearch}
+              <form
+                className="message-search-form prophet-home-search-form"
+                role="search"
+                aria-label="Pesquisar nas mensagens do profeta"
+                onSubmit={submitProphetSearch}
+              >
+                <Search
+                  size={19}
+                  className="message-search-icon"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  list="prophet-message-book-list"
+                  maxLength={120}
+                  value={prophetQuery}
+                  onChange={event => {
+                    setProphetQuery(event.target.value);
+                    setProphetSearchError("");
+                  }}
+                  placeholder="Buscar capítulo, tema ou trecho…"
+                  aria-label="Buscar capítulo, tema ou trecho nas mensagens do profeta"
+                  aria-invalid={Boolean(prophetSearchError)}
+                  aria-describedby={
+                    prophetSearchError ? "prophet-home-search-error" : undefined
+                  }
+                />
+                <button className="message-search-submit" type="submit">
+                  Buscar <ArrowRight size={15} />
+                </button>
+              </form>
+              {!isGithubPagesStatic && (
+                <datalist id="prophet-message-book-list">
+                  {books.map(book => (
+                    <option key={book.id} value={book.name} />
+                  ))}
+                </datalist>
+              )}
+              {prophetSearchError && (
+                <p
+                  className="prophet-home-search-error"
+                  id="prophet-home-search-error"
+                  role="alert"
                 >
-                  <Search
-                    size={19}
-                    className="message-search-icon"
-                    aria-hidden="true"
-                  />
-                  <input
-                    type="search"
-                    list="prophet-message-book-list"
-                    maxLength={120}
-                    value={prophetQuery}
-                    onChange={event => {
-                      setProphetQuery(event.target.value);
-                      setProphetSearchError("");
-                    }}
-                    placeholder="Buscar capítulo, tema ou trecho…"
-                    aria-label="Buscar capítulo, tema ou trecho nas mensagens do profeta"
-                    aria-invalid={Boolean(prophetSearchError)}
-                    aria-describedby={
-                      prophetSearchError
-                        ? "prophet-home-search-error"
-                        : undefined
-                    }
-                  />
-                  <button className="message-search-submit" type="submit">
-                    Buscar <ArrowRight size={15} />
-                  </button>
-                </form>
-                {!isGithubPagesStatic && (
-                  <datalist id="prophet-message-book-list">
-                    {books.map(book => (
-                      <option key={book.id} value={book.name} />
-                    ))}
-                  </datalist>
-                )}
-                {prophetSearchError && (
-                  <p
-                    className="prophet-home-search-error"
-                    id="prophet-home-search-error"
-                    role="alert"
-                  >
-                    {prophetSearchError}
-                  </p>
-                )}
-              </div>
+                  {prophetSearchError}
+                </p>
+              )}
+            </div>
           </div>
           <div className="books-title-row">
             <div>
