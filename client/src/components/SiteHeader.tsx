@@ -35,7 +35,7 @@ export default function SiteHeader() {
 
   function handleLogin() {
     if (isGithubPagesStatic) {
-      window.location.href = `${authenticatedAppUrl}/entrar`;
+      window.location.href = `${authenticatedAppUrl}/?login=1`;
       return;
     }
     setLocation("/entrar");
