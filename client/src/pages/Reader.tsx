@@ -115,7 +115,7 @@ export default function Reader() {
           </div>
         </div>
 
-        <div className="chapter-toolbar"><div><span className="chapter-label">CAPÍTULO</span><strong>{String(chapterNumber).padStart(2, "0")}</strong><span className="toolbar-divider" /><span className="translation-label">BÍBLIA PORTUGUESA MUNDIAL</span></div><span className="chapter-progress">{book ? `${chapterNumber} de ${book.numberOfChapters}` : ""}</span></div>
+        <div className="chapter-toolbar"><div><span className="chapter-label">CAPÍTULO</span><strong>{String(chapterNumber).padStart(2, "0")}</strong><span className="toolbar-divider" /><span className="translation-label">ACF</span></div><span className="chapter-progress">{book ? `${chapterNumber} de ${book.numberOfChapters}` : ""}</span></div>
 
         <article className="reading-paper" aria-live="polite">
           {loading && <div className="reader-loading"><LoaderCircle className="spin" size={22} /> Abrindo o capítulo...</div>}
@@ -146,7 +146,7 @@ export default function Reader() {
 
         <div className="chapter-nav"><div>{previous ? <Link href={bookHref(previous.book, previous.chapter)} className="chapter-nav-button"><ArrowLeft size={17} /><span><small>CAPÍTULO ANTERIOR</small><b>{books.find((item) => item.id === previous.book)?.name} {previous.chapter}</b></span></Link> : <span className="chapter-nav-placeholder">Início da Bíblia</span>}</div><Link className="all-books-link" href="/"><BookOpen size={16} /> Todos os livros</Link><div className="next-nav-wrap">{next ? <Link href={bookHref(next.book, next.chapter)} className="chapter-nav-button next"><span><small>PRÓXIMO CAPÍTULO</small><b>{books.find((item) => item.id === next.book)?.name} {next.chapter}</b></span><ArrowRight size={17} /></Link> : <span className="chapter-nav-placeholder">Fim da Bíblia</span>}</div></div>
       </main>
-      <footer className="site-footer reader-footer"><div className="footer-inner"><Link href="/" className="brand footer-brand"><span className="brand-mark"><BookOpen size={18} /></span><span className="brand-name">Palavra <b>Viva</b></span></Link><p>Fonte bíblica: <a href="https://bible.helloao.org/docs/pt/" target="_blank" rel="noreferrer">API Bíblica de Uso Gratuito</a>.</p><Link href="/" className="back-top">Voltar ao início</Link></div></footer>
+      <footer className="site-footer reader-footer"><div className="footer-inner"><Link href="/" className="brand footer-brand"><span className="brand-mark"><BookOpen size={18} /></span><span className="brand-name">Palavra <b>Viva</b></span></Link><p>Fonte bíblica: <strong>Almeida Corrigida e Revisada Fiel (ACF)</strong>.</p><Link href="/" className="back-top">Voltar ao início</Link></div></footer>
     </div>
   );
 }

@@ -100,7 +100,7 @@ export default function Home() {
   const scheduledReading = getDailyScheduleEntry(selectedDate);
   const dailyReading = {
     ...scheduledReading,
-    fallback: scheduledReading.text,
+    fallback: "",
   };
   const dailyProphet = getDailyProphetMessage(selectedDate);
   const [dailyVerseText, setDailyVerseText] = useState(dailyReading.fallback);
@@ -123,7 +123,7 @@ export default function Home() {
         if (active && verse) setDailyVerseText(textFromContent(verse));
       })
       .catch(() => {
-        /* Mantém o texto de referência enquanto a API bíblica estiver indisponível. */
+        if (active) setDailyVerseText("Não foi possível carregar o versículo ACF agora.");
       });
     return () => {
       active = false;
@@ -283,8 +283,7 @@ export default function Home() {
                 )}
                 className="verse-reference"
               >
-                {dailyReading.reference} <span>·</span> BÍBLIA PORTUGUESA
-                MUNDIAL
+                {dailyReading.reference} <span>·</span> ACF
               </Link>
               <ShareCopyActions
                 text={dailyVerseText}
