@@ -67,7 +67,7 @@ export default function Login() {
           <span className="login-brand-name">
             Palavra <strong>Viva</strong>
           </span>
-          <span className="login-brand-badge">BPM</span>
+          <span className="login-brand-badge">ACF</span>
         </Link>
 
         {loading ? (

@@ -539,21 +539,14 @@ export default function Home() {
             </span>
           </Link>
           <p>
-            Texto bíblico:{" "}
+            Texto bíblico: <strong>Almeida Corrigida e Revisada Fiel (ACF)</strong>{" "}
+            · Dados e licença:{" "}
             <a
-              href="https://ebible.org/Scriptures/details.php?id=porbrbsl"
+              href="https://github.com/thiagobodruk/bible"
               target="_blank"
               rel="noreferrer"
             >
-              Bíblia Portuguesa Mundial
-            </a>{" "}
-            · Fonte:{" "}
-            <a
-              href="https://bible.helloao.org/docs/pt/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              API Bíblica de Uso Gratuito
+              Projeto Bible JSON
             </a>
             .
           </p>

@@ -133,7 +133,7 @@ export default function Reader() {
               </p>
             );
           })}</div>}
-          <div className="reader-source">Tradução: <a href="https://ebible.org/Scriptures/details.php?id=porbrbsl" target="_blank" rel="noreferrer">Bíblia Portuguesa Mundial</a> · Texto em domínio público.</div>
+          <div className="reader-source">Tradução: <strong>Almeida Corrigida e Revisada Fiel (ACF)</strong> · Texto integrado com atribuição ao projeto Bible JSON.</div>
         </article>
 
         {!loading && !error && chapter && (

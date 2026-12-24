@@ -104,7 +104,7 @@ export default function SiteHeader() {
           <span className="brand-name">
             Palavra <b>Viva</b>
           </span>
-          <span className="translation-badge">BPM</span>
+          <span className="translation-badge">ACF</span>
         </Link>
         <nav
           className={`main-nav ${menuOpen ? "is-open" : ""}`}

@@ -99,7 +99,7 @@ export default function SearchPage() {
           {!activeQuery && <div className="search-empty-state"><Sparkles size={20} /><p>Digite uma palavra ou referência para começar sua busca.</p></div>}
           {!loading && results.length >= 36 && <p className="results-limit">Mostrando até 36 resultados. Seja mais específico para refinar a busca.</p>}
         </section>
-        <p className="search-source">Busca em <a href="https://ebible.org/Scriptures/details.php?id=porbrbsl" target="_blank" rel="noreferrer">Bíblia Portuguesa Mundial</a>, texto em domínio público.</p>
+        <p className="search-source">Busca em <strong>Almeida Corrigida e Revisada Fiel (ACF)</strong>, com dados integrados do projeto Bible JSON.</p>
       </main>
       <footer className="site-footer"><div className="footer-inner"><Link href="/" className="brand footer-brand"><span className="brand-mark"><BookOpen size={18} /></span><span className="brand-name">Palavra <b>Viva</b></span></Link><p>Uma leitura de cada vez.</p><Link href="/" className="back-top">Voltar ao início</Link></div></footer>
     </div>
